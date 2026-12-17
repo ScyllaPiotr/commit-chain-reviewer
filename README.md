@@ -10,7 +10,7 @@ describing the change and hands you a URL.
 
 Comment with **Ask AI** on lines, files, commits or the whole change, then click **Submit**: your comments become a
 round. Claude fixes the code in new fixup commits and answers every thread, citing the fix or asking back; the page
-updates by itself. Repeat until you are done. The cover letter becomes the pull-request description.
+updates by itself. Repeat until you are done. The cover letter becomes the pull-request title and description.
 
 ![A commit under review: a question Claude answers by asking back, and a resolved thread linking the fixup commit](docs/screenshot-own-commits.png)
 

@@ -30,17 +30,19 @@ question or a request for a change. You never see the page: the CLI is your whol
    base), or a sha the user named. Do not rely on ccr's default detection.
 2. If `git -C "$REPO" status --porcelain` prints anything, add `--worktree`, so the uncommitted work shows as
    "Uncommitted changes".
-3. Always write a **cover letter** to `$SCRATCH/ccr-cover.md`: the future pull-request description — what the change
-   does, why, how it is split into commits, what to look at first, open questions. It heads **All changes**, and the
-   user can comment on it. Then:
+3. Always write a **cover letter** to `$SCRATCH/ccr-cover.md`: the future pull request. Its first line is the title,
+   as a `# ` heading, because the page shows no other title. The text under it is the description: what the change
+   does, why, how it is split into commits, what to look at first, open questions. For a pull request that exists,
+   start from its live title and body. The cover letter heads **All changes**, and the user can comment on it. Then:
 
    ```sh
    ccr start --repo "$REPO" --range main..HEAD [--worktree] --cover "$SCRATCH/ccr-cover.md"
    ```
 
    Comments on the cover letter are edits: apply them, and replace it after the chain changed, with
-   `ccr cover --repo "$REPO" --file FILE`. Once the review is done and the series pushed, the final text is the PR
-   body, verbatim: `gh pr create --body-file <cover file>`, or `gh pr edit --body-file` for an existing PR.
+   `ccr cover --repo "$REPO" --file FILE`. Once the review is done and the series pushed, the heading is the PR title
+   and the text under it is the PR body, verbatim: `gh pr create --title <title> --body-file <body file>`, or
+   `gh pr edit` with the same options for an existing PR.
 
    It prints `ccr: serving /abs/repo  (main..HEAD, 7 commits, +worktree)` and `ccr: url http://127.0.0.1:7777/?t=…`,
    maybe a `ccr: note: …`. Between the two, `ccr: resuming review #N …` means this change's earlier review (comments,
@@ -164,8 +166,8 @@ verbatim into the user's pending GitHub review. A text you wrote goes there only
 ### Setup
 
 1. Give the pull request head a review ref and a worktree of its own (a session belongs to one worktree, so it never
-   collides with the user's own reviews in the clone); `gh pr view <N> --json url,author,baseRefName,headRefOid,body`
-   gives the rest:
+   collides with the user's own reviews in the clone);
+   `gh pr view <N> --json url,author,baseRefName,headRefOid,title,body` gives the rest:
 
    ```sh
    git -C "$CLONE" fetch <remote> pull/<N>/head:refs/review/pr-<N> <base branch>
@@ -174,8 +176,8 @@ verbatim into the user's pending GitHub review. A text you wrote goes there only
    ```
 
    `BASE` must be the merge base GitHub's "Files changed" uses, or `ccr gh-post` refuses to post.
-2. The cover letter is the pull request body verbatim, then the line
-   `PR: <url> by @<author> (the cover letter above is the PR body, verbatim)`.
+2. The cover letter is the pull request title as a `# ` heading, then its body verbatim, then the line
+   `PR: <url> by @<author> (the heading is the PR title, and the text under it is the PR body, verbatim)`.
 3. Find the user's newest review of the pull request, for "Since your last review":
 
    ```sh
